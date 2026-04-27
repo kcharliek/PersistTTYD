@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>tmux terminal</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page" id="page">
+      <header class="topbar">
+        <button id="sidebarToggleButton" type="button" class="button button-secondary topbar-toggle" aria-label="Hide sessions" title="Hide sessions">
+          <span class="topbar-toggle-icon" aria-hidden="true">☰</span>
+        </button>
+        <div class="topbar-tabs-shell" aria-label="Session tabs">
+          <div id="topbarTabs" class="topbar-tabs" role="tablist" aria-label="Sessions"></div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel terminal-panel" id="terminalPanel">
+          <div id="terminalEmpty" class="terminal-empty">
+            <p>Open a session to use the terminal here.</p>
+          </div>
+
+          <div id="terminalViewport" class="terminal-viewport">
+            <div id="terminalFrameStack" class="terminal-frame-stack"></div>
+          </div>
+        </section>
+
+        <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="Hide sessions"></button>
+
+        <aside class="panel sessions-panel" id="sessionsPanel" aria-label="tmux sessions sheet">
+          <form id="createSessionForm" class="create-form">
+            <input id="sessionNameInput" name="sessionName" type="text" autocomplete="off" placeholder="New session" maxlength="64" aria-label="New session" />
+            <button id="createButton" type="submit" class="button">Add</button>
+          </form>
+
+          <div id="feedback" class="feedback" hidden></div>
+
+          <div class="panel panel-inline" aria-label="tmux sessions list">
+            <div id="sessionList" class="session-list"></div>
+            <div id="emptyState" class="empty-state" hidden></div>
+          </div>
+
+          <section class="panel dashboard-panel" aria-label="Settings">
+            <div class="dashboard-panel-header">
+              <strong>Settings</strong>
+              <span class="dashboard-panel-caption">Session defaults and list scope</span>
+            </div>
+
+            <form id="settingsForm" class="settings-form">
+              <label class="field-label" for="sessionStartDirInput">Start path</label>
+              <div class="settings-row">
+                <input id="sessionStartDirInput" name="sessionStartDir" type="text" autocomplete="off" placeholder="~/Dev" aria-label="New session start path" />
+                <button id="saveSettingsButton" type="submit" class="button button-secondary">Save</button>
+              </div>
+              <p class="field-hint">Applied to newly created sessions only.</p>
+            </form>
+
+            <div class="settings-section">
+              <span class="field-label">Session list</span>
+              <div class="view-switch" id="viewSwitch" role="tablist" aria-label="Session scope">
+                <button type="button" class="view-switch-button is-active" data-view="managed">Managed</button>
+                <button type="button" class="view-switch-button" data-view="all">All</button>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <template id="sessionTemplate">
+      <article class="session-item">
+        <div class="session-main">
+          <span class="session-name"></span>
+          <span class="session-source"></span>
+          <span class="session-activity-badge"></span>
+          <span class="session-meta"></span>
+        </div>
+        <div class="session-action-group">
+          <button type="button" class="button button-secondary open-button">Open</button>
+          <button type="button" class="button button-danger delete-button">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
